@@ -1,24 +1,40 @@
-"""Minimal FastAPI backend scaffold."""
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="EclinicalWorks API", version="1.0.0")
+import sqlite3
 
-# Restrict this list to the web application's deployed origins in production.
-app.add_middleware(
-	CORSMiddleware,
-	allow_origins=["http://localhost:3000"],
-	allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-	allow_headers=["Authorization", "Content-Type"],
-)
+conn = sqlite3.connect("app.db")
+cursor = conn.cursor()
+
+with open("schema.sql", "r", encoding="utf-8") as file:
+    cursor.executescript(file.read())
+#username Trial for Login page
+user_id = 1
+cursor.execute("SELECT username, email FROM users WHERE id = 12")
+row = cursor.fetchone()
+
+if row:
+    username = row["username"]
+    email = row["email"]
+    print(f"Found: {username} ({email})")
+
+conn.close()
+
+# app = FastAPI(title="EclinicalWorks API", version="1.0.0")
+
+# app.add_middleware(
+# 	CORSMiddleware,
+# 	allow_origins=["*"],
+# 	allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+# 	allow_headers=["Authorization", "Content-Type"],
+# )
 
 
-@app.get("/")
-def index() -> dict[str, str]:
-	return {"message": "EclinicalWorks API"}
+# @app.get("/")
+# def index() -> dict[str, str]:
+# 	return {"message": "EclinicalWorks API"}
 
 
-@app.get("/api/health")
-def health() -> dict[str, str]:
-	return {"status": "ok"}
+# @app.get("/api/health")
+# def health() -> dict[str, str]:
+# 	return {"status": "ok"}
