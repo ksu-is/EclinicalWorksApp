@@ -14,9 +14,9 @@
     - [X] Create a simple Medications page
     - [X] Create a simple Appointments page
     - [X] Create a simple Logout page
-    - [X] Connect pages to backend data
+    - [ ] Connect pages to backend data
     - [X] Connect pages to each other for easy navigation
-- [X] Python scripts for backend functionality of the app
+- [ ] Python scripts for backend functionality of the app
     - [ ] Create synthetic database in excel
     - [ ] Convert database to SQLlite
     - [X] Download necessary flask, pandas, openpyxl, and python-dotenv 
@@ -24,6 +24,6 @@
     - [ ] Update Readme
 
 ## Sprint 3
-- [X] Connect and test all scripts
-- [X] Finalize all styling
-- [X] Final QA testing
+- [ ] Connect and test all scripts
+- [ ] Finalize all styling
+- [ ] Final QA testing
